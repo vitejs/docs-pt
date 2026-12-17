@@ -101,6 +101,17 @@ app.use('*', async (req, res, next) => {
 
 Since the `RunnableDevEnvironment` can only be used to run the code in the same runtime as the Vite server, it requires a runtime that can run the Vite Server (a runtime that is compatible with Node.js). This means that you will need to use the raw `DevEnvironment` to make it runtime agnostic.
 
+Ao usar ambientes que suportam HMR (como `RunnableDevEnvironment`), deves adicionar `import.meta.hot.accept()` ao ficheiro de entrada do servidor para obter o melhor comportamento. Sem isso, as alterações aos ficheiros do servidor invalidarão todo o grafo de módulos do servidor:
+
+```js
+// src/entry-server.js
+export function render(...) { ... }
+
+if (import.meta.hot) {
+  import.meta.hot.accept()
+}
+```
+
 :::info `FetchableDevEnvironment` proposal
 
 The initial proposal had a `run` method on the `DevEnvironment` class that would allow consumers to invoke an import on the runner side by using the `transport` option. During our testing we found out that the API was not universal enough to start recommending it. At the moment, we are looking for feedback on [the `FetchableDevEnvironment` proposal](https://github.com/vitejs/vite/discussions/18191).
