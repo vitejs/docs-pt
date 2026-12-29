@@ -408,6 +408,7 @@ As extensões de Vite também podem fornecer gatilhos que servem aos propósitos
 ### `handleHotUpdate` {#handle-hot-update}
 
 - **Tipo:** `(ctx: HmrContext) => Array<ModuleNode> | void | Promise<Array<ModuleNode> | void>`
+- **Natureza:** `async`, `sequential`
 - **Consultar também:** [API da HMR](./api-hmr)
 
   Realizar a manipulação da atualização instantânea ou (HMR, sigla em Inglês) personalizada. O gatilho recebe o objeto de contexto com o seguinte assinatura:
