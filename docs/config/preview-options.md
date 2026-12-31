@@ -19,7 +19,7 @@ Consulte [`server.host`](./server-options#server-host) para obter mais detalhes.
 
 ## `preview.allowedHosts` {#preview-allowedhosts}
 
-- **Tipo:** `string | true`
+- **Tipo:** `string[] | true`
 - **Predefinida como:** [`server.allowedHosts`](./server-options#server-allowedhosts)
 
 Os nomes de hospedeiros que a Vite está autorizada a responder.
