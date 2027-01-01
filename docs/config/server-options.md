@@ -105,7 +105,7 @@ Configura regras de delegação personalizadas para o servidor de desenvolviment
 
 Nota se usarmos [`base`](/config/shared-options#base) que não relativa, devemos prefixar cada chave com esta `base`.
 
-Estende a [`http-proxy`](https://github.com/http-party/node-http-proxy#options). As opções adicionais estão [neste endereço](https://github.com/vitejs/vite/blob/main/packages/vite/src/node/server/middlewares/proxy.ts#L13).
+Estende a [`http-proxy-3`](https://github.com/sagemathinc/http-proxy-3#options). As opções adicionais estão [neste endereço](https://github.com/vitejs/vite/blob/main/packages/vite/src/node/server/middlewares/proxy.ts#L13).
 
 Em alguns casos, podemos também querer configurar o servidor de desenvolvimento subjacente (por exemplo, para adicionar intermediários personalizados à aplicação interna de [`connect`](https://github.com/senchalabs/connect)). Para isto, precisamos de escrever a nossa própria [extensão](/guide/using-plugins) e usar a função [`configureServer`](/guide/api-plugin#configureserver):
 
@@ -139,7 +139,7 @@ export default defineConfig({
         target: 'http://jsonplaceholder.typicode.com',
         changeOrigin: true,
         configure: (proxy, options) => {
-          // a delegação será uma instância de 'http-proxy'
+          // a delegação será uma instância de 'http-proxy-3'
         }
       },
       // Delegar tomadas de conexão da Web ou socket.io:

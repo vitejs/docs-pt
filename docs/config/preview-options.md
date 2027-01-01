@@ -78,7 +78,7 @@ Abre automaticamente no navegador na início do servidor. Quando o valor for uma
 
 Configura regras de delegação personalizadas para o servidor de pré-visualização. Espera um objeto de pares `{ chave: opções }`. Se a chave começar com `^`, será interpretada como uma `RegExp` (Expressão Regular). A opção `configure` pode ser utilizada para acessar a instância da delegação.
 
-Utiliza [`http-proxy`](https://github.com/http-party/node-http-proxy). Opções completas [aqui](https://github.com/http-party/node-http-proxy#options).
+Utiliza [`http-proxy-3`](https://github.com/sagemathinc/http-proxy-3). Opções completas [aqui](https://github.com/sagemathinc/http-proxy-3#options).
 
 ## `preview.cors` {#preview-cors}
 
